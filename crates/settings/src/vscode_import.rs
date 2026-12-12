@@ -1618,8 +1618,8 @@ mod tests {
 
         // Literal text around unsupported variables is still imported.
         assert_eq!(
-            imported_title(r#"{ "window.title": "${activeFolderShort} — literal" }"#),
-            Some(" — literal".to_string())
+            imported_title(r#"{ "window.title": "${activeFolderShort} â€” literal" }"#),
+            Some(" â€” literal".to_string())
         );
     }
 
