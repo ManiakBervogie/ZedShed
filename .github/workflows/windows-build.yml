@@ -1,0 +1,54 @@
+name: Windows Build & Test
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test-and-lint:
+    name: Test & Clippy
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run content detection unit tests
+        run: cargo test -p language content_detection
+
+      - name: Run Clippy on modified crates
+        run: cargo clippy -p language -p language_selector -p settings_content -- -D warnings
+
+  build-windows:
+    name: Build Zed.exe (Windows x64)
+    needs: test-and-lint
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary
+        run: cargo build --release --package zed
+
+      - name: Upload Zed.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zed-Windows-x64
+          path: target/release/zed.exe
+          if-no-files-found: error
