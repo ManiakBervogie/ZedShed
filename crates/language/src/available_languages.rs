@@ -245,6 +245,7 @@ impl AvailableLanguages {
         content: Option<&Rope>,
         user_file_types: Option<&FxHashMap<Arc<str>, (GlobSet, Vec<String>)>>,
         content_detection_lines: usize,
+        content_detection_lines: usize,
     ) -> Option<LanguageId> {
         // `Path.extension()` returns None for files with a leading '.'
         // and no other extension which is not the desired behavior here,
@@ -255,6 +256,7 @@ impl AvailableLanguages {
             .chain(paths.iter().map(|path| path.to_str()))
             .filter_map(|suffix| suffix.map(|suffix| (suffix, globset::Candidate::new(suffix))))
             .collect::<SmallVec<[_; 6]>>();
+        let rope_content = content;
         let rope_content = content;
         let content = LazyCell::new(|| {
             content.map(|content| {

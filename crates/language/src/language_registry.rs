@@ -729,6 +729,7 @@ impl LanguageRegistry {
             path.file_name().and_then(|filename| filename.to_str()),
             &[path],
             None,
+            0,
             None,
             0,
         )
