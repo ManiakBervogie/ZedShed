@@ -1480,6 +1480,8 @@ fn initialize_pane(
             toolbar.add_item(file_diff_style_toolbar, window, cx);
             let breadcrumbs = cx.new(|_| Breadcrumbs::new());
             toolbar.add_item(breadcrumbs, window, cx);
+            let language_dropdown = cx.new(|cx| language_selector::ToolbarLanguageDropdown::new(workspace, cx));
+            toolbar.add_item(language_dropdown, window, cx);
             let buffer_search_bar = cx.new(|cx| {
                 search::BufferSearchBar::new(
                     Some(workspace.project().read(cx).languages().clone()),
