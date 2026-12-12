@@ -540,6 +540,8 @@ impl VsCodeSettings {
                 defaults: self.default_language_settings_content(),
                 languages: Default::default(),
                 file_types: self.file_types(),
+                content_detection_lines: None,
+                show_toolbar_language_dropdown: None,
             },
             worktree: self.worktree_settings_content(),
             lsp: Default::default(),
@@ -1618,8 +1620,8 @@ mod tests {
 
         // Literal text around unsupported variables is still imported.
         assert_eq!(
-            imported_title(r#"{ "window.title": "${activeFolderShort} â€” literal" }"#),
-            Some(" â€” literal".to_string())
+            imported_title(r#"{ "window.title": "${activeFolderShort} Ã¢â‚¬â€ literal" }"#),
+            Some(" Ã¢â‚¬â€ literal".to_string())
         );
     }
 
