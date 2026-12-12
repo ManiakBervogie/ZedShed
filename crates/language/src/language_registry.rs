@@ -730,6 +730,7 @@ impl LanguageRegistry {
             &[path],
             None,
             None,
+            0,
         )
     }
 

@@ -255,6 +255,7 @@ impl AvailableLanguages {
             .chain(paths.iter().map(|path| path.to_str()))
             .filter_map(|suffix| suffix.map(|suffix| (suffix, globset::Candidate::new(suffix))))
             .collect::<SmallVec<[_; 6]>>();
+        let rope_content = content;
         let content = LazyCell::new(|| {
             content.map(|content| {
                 let end = content.clip_point(Point::new(0, 256), Bias::Left);
@@ -401,7 +402,7 @@ impl AvailableLanguages {
                 let is_plain_text = matched.name.0.as_ref() == "Plain Text";
                 if is_plain_text
                     && content_detection_lines > 0
-                    && let Some(rope) = content
+                    && let Some(rope) = rope_content
                     && let Some(detected_name) =
                         crate::content_detection::detect_language_from_rope(rope, content_detection_lines)
                     && let Some(detected_id) = self.find_by_name(detected_name)
@@ -412,7 +413,7 @@ impl AvailableLanguages {
             })
             .or_else(|| {
                 if content_detection_lines > 0
-                    && let Some(rope) = content
+                    && let Some(rope) = rope_content
                     && let Some(detected_name) =
                         crate::content_detection::detect_language_from_rope(rope, content_detection_lines)
                 {
